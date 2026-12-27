@@ -1,0 +1,10 @@
+{
+  "name": "Zaeem Surfer — HZARTS",
+  "short_name": "ZaeemSurfer",
+  "description": "3-lane endless runner game made by Zaeem (HZARTS)",
+  "start_url": "./surfer.html",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0b0f16",
+  "theme_color": "#14b8a6"
+}
