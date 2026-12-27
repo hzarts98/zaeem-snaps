@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaeem | Snaps &amp; Memes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0d1114; color: #f3f5f6; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; background: rgba(13,17,20,.9); border-bottom: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(10px); }
+    .nav { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+    .links { display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; }
+    .links a { padding: 7px 12px; border-radius: 8px; color: #cbd5e1; }
+    .links a:hover { background: rgba(255,255,255,.08); color: #fff; }
+    .links .cta { background: #14b8a6; color: #042f2e; }
+    main { padding: 48px 0 64px; display: grid; gap: 56px; }
+    .hero { display: grid; grid-template-columns: 1.2fr .9fr; gap: 32px; align-items: center; }
+    .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(20,184,166,.15); color: #5eead4; border: 1px solid rgba(45,212,191,.3); }
+    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin: 16px 0; font-weight: 800; }
+    .grad { color: #fbbf24; }
+    .sub { color: #cbd5e1; font-size: 16px; max-width: 480px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn { border: 0; cursor: pointer; padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 14px; }
+    .btn-gold { background: #fbbf24; color: #111827; }
+    .btn-dark { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.15); }
+    .poster { border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,.15); background: linear-gradient(180deg,#1b2838 0%,#c85a32 50%,#f4a261 75%,#0d1114 100%); padding: 18px; aspect-ratio: 4/5; display: flex; flex-direction: column; justify-content: space-between; }
+    .chips { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; }
+    .chips span { background: rgba(0,0,0,.35); padding: 4px 10px; border-radius: 999px; }
+    h2 { font-size: 26px; margin-bottom: 14px; font-weight: 800; }
+    .grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+    .card { background: #141b20; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .card p { color: #94a3b8; font-size: 14px; }
+    .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 8px; }
+    .tab { border: 0; cursor: pointer; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.1); color: #cbd5e1; }
+    .tab.active { background: #fbbf24; color: #111827; }
+    .tag { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(251,191,36,.15); color: #fcd34d; }
+    .copy { align-self: flex-end; border: 0; cursor: pointer; padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,.12); color: #fff; font-size: 12px; font-weight: 700; }
+    .copy:hover { background: #14b8a6; color: #042f2e; }
+    .connect { background: linear-gradient(135deg,#141b20,#0f2f2f); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; padding: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    footer { border-top: 1px solid rgba(255,255,255,.1); padding: 22px 0; text-align: center; color: #64748b; font-size: 12px; }
+    #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #2dd4bf; color: #042f2e; padding: 8px 16px; border-radius: 10px; font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    @media (max-width: 720px) { .hero, .grid3, .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 64 64" width="34" height="34" style="border-radius:50%;background:#111827;border:2px solid #2dd4bf"><circle cx="32" cy="32" r="24" fill="none" stroke="#14b8a6" stroke-width="4"/><circle cx="24" cy="32" r="3.5" fill="#2dd4bf"/><path d="M35 32 Q39 27 43 32" stroke="#fbbf24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M21 43 Q32 51 43 43" stroke="#fbbf24" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <span>Zaeem | Snaps</span>
+    </a>
+    <nav class="links"><a href="#pillars">Vibe</a><a href="#captions">Captions</a><a href="#connect" class="cta">Connect</a></nav>
+  </div></header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div>
+        <span class="badge">Lahore &amp; Beyond • Photography &amp; Memes</span>
+        <h1>Street snaps, golden hour &amp; <span class="grad">daily laughs.</span></h1>
+        <p class="sub">Capturing evening skies, calm canal reflections, and relatable Lahore humor. Follow along for fresh shots, Stories, and Reels.</p>
+        <div class="btns">
+          <a href="#captions" class="btn btn-gold">Grab Captions</a>
+          <button id="copyBio" class="btn btn-dark" type="button">Copy Bio</button>
+        </div>
+      </div>
+      <div class="poster">
+        <div class="chips"><span>Golden Hour</span><span>Lahore</span></div>
+        <svg viewBox="0 0 320 140" width="100%" aria-hidden="true">
+          <circle cx="150" cy="38" r="20" fill="#fde68a" opacity=".88"/>
+          <path d="M0 140V110H24V92Q36 74 48 92V110H68V62L73 42L78 62V110H110Q145 55 180 110H215V55H225V110H260Q278 88 296 110H320V140Z" fill="#0d1114"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="pillars">
+      <h2>What I Post</h2>
+      <div class="grid3">
+        <div class="card"><h3>📸 Street &amp; Sunsets</h3><p>Golden-hour frames, Canal reflections, and night lights across Lahore.</p></div>
+        <div class="card"><h3>😂 Daily Memes</h3><p>Short, shareable Reels and punchlines about everyday chaos and chai runs.</p></div>
+        <div class="card"><h3>⚡ Stories &amp; Spotlight</h3><p>Quick behind-the-scenes clips across Instagram and Snapchat.</p></div>
+      </div>
+    </section>
+
+    <section id="captions">
+      <div class="bar">
+        <h2 style="margin:0">Captions &amp; Hashtags</h2>
+        <div class="tabs">
+          <button class="tab active" data-t="captions" type="button">Captions</button>
+          <button class="tab" data-t="hashtags" type="button">Hashtags</button>
+        </div>
+      </div>
+      <div id="grid" class="grid2"></div>
+    </section>
+
+    <section id="connect" class="connect">
+      <div><h2 style="margin-bottom:4px">Follow Along</h2><p style="color:#cbd5e1;font-size:14px">Hosted on GitHub Pages by hzarts98.</p></div>
+      <div class="btns" style="margin:0">
+        <span class="btn btn-gold">@zaeem7215</span>
+        <span class="btn btn-dark">@hzarts_</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>Zaeem | Snaps &amp; Memes • Lahore &amp; Beyond</footer>
+  <div id="toast">Copied!</div>
+
+  <script>
+    const DATA = {
+      captions: [
+        ['Reel', 'Be honest… do you ever pick the 47th photo? #streetphotography #relatablememes #lahore'],
+        ['Carousel', 'Two moods of the same city. Which slide wins? #lahorestreetphotography #pakistanimemes'],
+        ['Chai Run', 'Time does not exist when there is chai involved. #lahore #chai #pakistanimemes'],
+        ['Golden Hour', 'Golden hour hits different when the city lights wake up. #lahore #goldenhour #photography']
+      ],
+      hashtags: [
+        ['Lahore', '#lahore #lahorephotography #lahorestreetphotography #lahorevibes #pakistanimemes'],
+        ['Photography', '#streetphotography #goldenhour #visualvibes #photooftheday #cinematicphotography'],
+        ['Memes', '#relatablememes #dailyhumor #reelsinstagram #spotlight #viralreels'],
+        ['Balanced', '#lahore #streetphotography #goldenhour #relatablememes #visualvibes']
+      ]
+    };
+    let cur = 'captions', tm;
+    function note(m) { const e = document.getElementById('toast'); e.textContent = m; e.style.opacity = 1; clearTimeout(tm); tm = setTimeout(() => e.style.opacity = 0, 1600); }
+    function cp(s, m) {
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(s).then(() => note(m)).catch(() => fb(s, m));
+      else fb(s, m);
+    }
+    function fb(s, m) { const a = document.createElement('textarea'); a.value = s; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); note(m); } catch (e) {} a.remove(); }
+    function draw() {
+      const g = document.getElementById('grid');
+      g.innerHTML = DATA[cur].map((r, i) => '<div class="card"><span class="tag">' + r[0] + '</span><p style="color:#e2e8f0">' + r[1] + '</p><button class="copy" data-i="' + i + '">Copy</button></div>').join('');
+      g.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => cp(DATA[cur][b.dataset.i][1], 'Copied!')));
+    }
+    document.getElementById('copyBio').addEventListener('click', () => cp('Street snaps, vibes & daily memes | Lahore & beyond', 'Bio copied!'));
+    document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+      cur = b.dataset.t;
+      document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.t === cur));
+      draw();
+    }));
+    draw();
+  </script>
+</body>
+</html>
