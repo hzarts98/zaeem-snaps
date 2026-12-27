@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaeem Task AI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b0f13; color: #f1f5f9; min-height: 100vh; display: flex; flex-direction: column; }
+    header { padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,.1); display: flex; justify-content: space-between; align-items: center; background: #0e1419; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
+    .logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg,#2dd4bf,#fbbf24); color: #042f2e; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+    .home { font-size: 12px; color: #5eead4; text-decoration: none; font-weight: 700; }
+    main { max-width: 1040px; width: 100%; margin: 0 auto; padding: 18px; flex: 1; display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+    .panel { background: #11171d; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .head { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 12px; font-weight: 700; color: #cbd5e1; display: flex; justify-content: space-between; }
+    #log { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 320px; max-height: 62vh; overflow-y: auto; }
+    .msg { max-width: 86%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.45; }
+    .user { align-self: flex-end; background: #14b8a6; color: #042f2e; font-weight: 600; }
+    .ai { align-self: flex-start; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.08); color: #e2e8f0; }
+    .chips { padding: 0 14px 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { border: 1px solid rgba(45,212,191,.3); background: rgba(20,184,166,.12); color: #99f6e4; border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid rgba(255,255,255,.08); background: #0c1116; }
+    input { flex: 1; background: #151e26; border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 10px 12px; color: #fff; font-size: 13px; outline: none; }
+    input:focus { border-color: #2dd4bf; }
+    .btn { border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 800; font-size: 13px; cursor: pointer; background: #14b8a6; color: #042f2e; }
+    .btn-gold { background: #fbbf24; color: #111827; padding: 7px 12px; font-size: 12px; }
+    .btn-dark { background: rgba(255,255,255,.1); color: #fff; padding: 7px 12px; font-size: 12px; }
+    .side { display: flex; flex-direction: column; gap: 14px; }
+    .box { background: #11171d; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .trow { display: flex; justify-content: space-between; align-items: center; }
+    #timer { font-size: 28px; font-weight: 900; color: #fcd34d; font-variant-numeric: tabular-nums; }
+    .tabs { display: flex; gap: 6px; }
+    .tab { flex: 1; border: 0; border-radius: 8px; padding: 6px; font-size: 12px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,.07); color: #cbd5e1; }
+    .tab.on { background: #14b8a6; color: #042f2e; }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 8px; max-height: 290px; overflow-y: auto; }
+    li { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); font-size: 13px; }
+    .done { text-decoration: line-through; color: #64748b; }
+    .meta { font-size: 10px; color: #94a3b8; margin-top: 3px; }
+    .del { margin-left: auto; border: 0; background: none; color: #94a3b8; cursor: pointer; font-size: 15px; }
+    .del:hover { color: #fb7185; }
+    @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo">Z</div><span>Zaeem Task AI</span></div>
+    <a class="home" href="index.html">← Portfolio</a>
+  </header>
+  <main>
+    <section class="panel">
+      <div class="head"><span>AI Command Console</span><span id="stat">0/0 done</span></div>
+      <div id="log"></div>
+      <div class="chips">
+        <button class="chip" data-c="add high priority edit sunset reel" type="button">+ Reel task</button>
+        <button class="chip" data-c="plan my day" type="button">Plan my day</button>
+        <button class="chip" data-c="timer 5m" type="button">Timer 5m</button>
+        <button class="chip" data-c="reel idea" type="button">Reel idea</button>
+        <button class="chip" data-c="calc 125 * 8" type="button">Calc 125*8</button>
+      </div>
+      <form id="f"><input id="inp" placeholder="Try: add buy chai, done 1, timer 5m, help..." autocomplete="off" /><button class="btn" type="submit">Run</button></form>
+    </section>
+    <aside class="side">
+      <div class="box">
+        <div class="head" style="padding:0;border:0"><span>Focus Timer</span><span id="ts">Ready</span></div>
+        <div class="trow"><div id="timer">05:00</div><div style="display:flex;gap:6px"><button id="tt" class="btn btn-gold" type="button">Start</button><button id="tr" class="btn btn-dark" type="button">Reset</button></div></div>
+      </div>
+      <div class="box">
+        <div class="head" style="padding:0;border:0"><span>Tasks</span><button id="cd" class="btn btn-dark" style="padding:4px 8px;font-size:11px" type="button">Clear Done</button></div>
+        <div class="tabs"><button class="tab on" data-f="all" type="button">All</button><button class="tab" data-f="open" type="button">Pending</button><button class="tab" data-f="done" type="button">Done</button></div>
+        <ul id="list"></ul>
+      </div>
+    </aside>
+  </main>
+  <script>
+    const KEY = 'zaeem_ai_tasks_v1';
+    const IDEAS = ['POV: 1 sunset shot turned into 47 pics.', 'Golden hour vs evening traffic in Lahore.', '5-second chai clip with trending audio.', '2 aesthetic shots vs 3 chaotic memes.'];
+    let tasks = [];
+    try { tasks = JSON.parse(localStorage.getItem(KEY) || 'null') || []; } catch (e) {}
+    if (!tasks.length) tasks = [{id:1,text:'Update Instagram bio',p:'high',done:false},{id:2,text:'Post Lahore golden-hour Reel',p:'medium',done:false}];
+    let flt = 'all', nid = tasks.reduce((a,b)=>Math.max(a,b.id),0)+1, sec = 300, init = 300, iv = null, run = false;
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch (e) {} };
+    const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+    function msg(role, html) {
+      const l = document.getElementById('log'), d = document.createElement('div');
+      d.className = 'msg ' + role; d.innerHTML = role === 'user' ? esc(html) : html;
+      l.appendChild(d); l.scrollTop = l.scrollHeight;
+    }
+    const fmt = n => String(Math.floor(n/60)).padStart(2,'0') + ':' + String(n%60).padStart(2,'0');
+    function ut() {
+      document.getElementById('timer').textContent = fmt(sec);
+      document.getElementById('tt').textContent = run ? 'Pause' : 'Start';
+      document.getElementById('ts').textContent = run ? 'Running' : (sec === 0 ? 'Done!' : 'Ready');
+    }
+    function startT(s) {
+      clearInterval(iv); init = sec = s; run = true; ut();
+      iv = setInterval(() => { if (sec <= 1) { clearInterval(iv); sec = 0; run = false; ut(); msg('ai','Timer complete!'); } else { sec--; ut(); } }, 1000);
+    }
+    function draw() {
+      const ul = document.getElementById('list');
+      const done = tasks.filter(t=>t.done).length;
+      document.getElementById('stat').textContent = done + '/' + tasks.length + ' done';
+      const arr = flt === 'all' ? tasks : tasks.filter(t => flt === 'done' ? t.done : !t.done);
+      ul.innerHTML = arr.length ? arr.map(t => '<li><input type="checkbox" data-t="'+t.id+'" '+(t.done?'checked':'')+' /><div><div class="'+(t.done?'done':'')+'">'+esc(t.text)+'</div><div class="meta">#'+t.id+' • '+t.p+'</div></div><button class="del" data-d="'+t.id+'">×</button></li>').join('') : '<li style="color:#64748b;justify-content:center">No tasks here.</li>';
+      ul.querySelectorAll('[data-t]').forEach(c => c.addEventListener('change', () => { const x = tasks.find(i=>i.id==c.dataset.t); if (x) { x.done = c.checked; save(); draw(); } }));
+      ul.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { tasks = tasks.filter(i=>i.id!=b.dataset.d); save(); draw(); }));
+    }
+    function find(q) { if (/^#?\d+$/.test(q)) { const n = +q.replace('#',''); return tasks.find(t=>t.id===n) || tasks[n-1]; } return tasks.find(t=>t.text.toLowerCase().includes(q.toLowerCase())); }
+    function exec(raw) {
+      const s = raw.trim(); if (!s) return; msg('user', s); const lo = s.toLowerCase();
+      if (lo === 'help') return msg('ai','Commands: <b>add</b> &lt;task&gt;, <b>done</b> #/word, <b>delete</b> #/word, <b>plan my day</b>, <b>timer 5m</b>, <b>calc 125*8</b>, <b>reel idea</b>, <b>clear done</b>.');
+      if (/^(timer|focus)\s+(\d+)\s*(s|m|h)?/i.test(s)) {
+        const m = s.match(/(\d+)\s*(s|m|h)?/i), v = +m[1], u = (m[2]||'m').toLowerCase();
+        const ss = Math.max(5, Math.min(u==='h'?v*3600:u==='s'?v:v*60, 7200));
+        startT(ss); return msg('ai','Started a <b>'+fmt(ss)+'</b> timer.');
+      }
+      if (/^calc\s+/i.test(s) || /^[0-9+\-*/().%\s]+$/.test(s)) {
+        const ex = s.replace(/^calc\s+/i,'').replace(/\s+/g,'');
+        if (/^[0-9+\-*/().%]+$/.test(ex)) { try { const r = Function('return ('+ex+')')(); if (Number.isFinite(r)) return msg('ai','Result: <b>'+esc(ex)+' = '+r+'</b>'); } catch(e){} }
+        return msg('ai','Try: <b>calc 125 * 8</b>');
+      }
+      if (/reel idea|idea/i.test(lo)) return msg('ai','Idea: <b>'+esc(IDEAS[Math.floor(Math.random()*IDEAS.length)])+'</b>');
+      if (/clear done/i.test(lo)) { const b = tasks.length; tasks = tasks.filter(t=>!t.done); save(); draw(); return msg('ai','Cleared '+(b-tasks.length)+' completed task(s).'); }
+      if (/plan my day|next task/i.test(lo)) {
+        const p = tasks.filter(t=>!t.done).sort((a,b)=>({high:0,medium:1,low:2}[a.p]-{high:0,medium:1,low:2}[b.p]));
+        return msg('ai', p.length ? p.map((t,i)=>(i+1)+'. <b>'+esc(t.text)+'</b> ('+t.p+')').join('<br>') : 'All tasks completed!');
+      }
+      if (/^(done|complete)\s+/i.test(s)) { const t = find(s.replace(/^(done|complete)\s+/i,'').trim()); if (t) { t.done=true; save(); draw(); return msg('ai','Completed: <b>'+esc(t.text)+'</b>'); } return msg('ai','Task not found.'); }
+      if (/^(delete|remove)\s+/i.test(s)) { const t = find(s.replace(/^(delete|remove)\s+/i,'').trim()); if (t) { tasks=tasks.filter(x=>x.id!==t.id); save(); draw(); return msg('ai','Deleted: <b>'+esc(t.text)+'</b>'); } return msg('ai','Task not found.'); }
+      const txt = s.replace(/^(add task|add|todo)\s+/i,'').replace(/\b(high priority|low priority|urgent)\b/gi,'').trim();
+      const pr = /urgent|high/i.test(lo) ? 'high' : /low/i.test(lo) ? 'low' : 'medium';
+      const item = {id:nid++, text:txt.charAt(0).toUpperCase()+txt.slice(1), p:pr, done:false};
+      tasks.unshift(item); save(); draw(); msg('ai','Added #'+item.id+': <b>'+esc(item.text)+'</b> ('+item.p+')');
+    }
+    document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); const i = document.getElementById('inp'); exec(i.value); i.value = ''; });
+    document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => exec(b.dataset.c)));
+    document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { flt = b.dataset.f; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.f===flt)); draw(); }));
+    document.getElementById('cd').addEventListener('click', () => exec('clear done'));
+    document.getElementById('tt').addEventListener('click', () => { if (run) { clearInterval(iv); run=false; ut(); } else startT(sec>0?sec:init); });
+    document.getElementById('tr').addEventListener('click', () => { clearInterval(iv); run=false; sec=init; ut(); });
+    draw(); ut(); msg('ai','Ready! Type <b>help</b> to see all commands I can run.');
+  </script>
+</body>
+</html>
