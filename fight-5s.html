@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5s Cartoon Fight — HZARTS | Made by Zaeem</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:#070a10;color:#f8fafc;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+    header{width:100%;max-width:900px;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+    .b{display:flex;flex-direction:column;line-height:1.15}.b strong{font-size:16px;color:#fde047}.b span{font-size:10px;color:#5eead4;font-weight:800;letter-spacing:1px}
+    .act{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{border:2px solid #000;border-radius:10px;padding:8px 13px;font-size:12px;font-weight:900;cursor:pointer;text-decoration:none}
+    .bg{background:#fde047;color:#111}.bt{background:#2dd4bf;color:#042f2e}.bd{background:#1e293b;color:#fff}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+    .wrap{width:100%;max-width:900px;padding:0 14px 20px;display:flex;flex-direction:column;gap:10px}
+    .stage{border:3px solid #000;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+    canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+    .tip{font-size:12px;color:#94a3b8;text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="b"><strong>5s Cartoon Clash</strong><span>HZARTS • MADE BY ZAEEM</span></div>
+    <div class="act">
+      <button id="playBtn" class="btn bg" type="button">Replay</button>
+      <button id="recBtn" class="btn bt" type="button">Download 5s Video</button>
+      <a class="btn bd" href="index.html">Home</a>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="stage"><canvas id="c" width="960" height="540"></canvas></div>
+    <p class="tip" id="st">Fast 5-second animated clash! Click <b>Download 5s Video</b> in Chrome to save as a .webm clip.</p>
+  </div>
+  <script>
+    const cv=document.getElementById('c'),ctx=cv.getContext('2d'),W=960,H=540,G=440,DUR=5;
+    const st=document.getElementById('st'),recBtn=document.getElementById('recBtn'),playBtn=document.getElementById('playBtn');
+    const rain=Array.from({length:120},()=>({x:Math.random()*W,y:Math.random()*H,l:14+Math.random()*14,v:15+Math.random()*7}));
+    let t=0,last=performance.now(),flash=0,shake=0,hitDone=false,rec=null,chunks=[],recording=false;
+    function knight(x,y,p){
+      ctx.save();ctx.translate(x,y);ctx.lineWidth=4;ctx.strokeStyle='#000';
+      const cw=Math.sin(t*16)*18;
+      ctx.fillStyle='#090d16';ctx.beginPath();ctx.moveTo(-10,-108);ctx.quadraticCurveTo(-78-cw,-60,-104-cw,-10);ctx.lineTo(-40,-20);ctx.lineTo(-10,-18);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#334155';ctx.beginPath();ctx.roundRect(-22,-52,20,50,8);ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.roundRect(4,-52,22,50,8);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#475569';ctx.beginPath();ctx.moveTo(-28,-108);ctx.lineTo(30,-108);ctx.lineTo(20,-50);ctx.lineTo(-20,-50);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#facc15';ctx.fillRect(-20,-58,40,10);ctx.strokeRect(-20,-58,40,10);
+      ctx.fillStyle='#0f172a';ctx.beginPath();ctx.arc(2,-128,22,0,7);ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-14,-142);ctx.lineTo(-10,-172);ctx.lineTo(-1,-147);ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.moveTo(8,-146);ctx.lineTo(18,-170);ctx.lineTo(20,-140);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(6,-132);ctx.lineTo(20,-136);ctx.lineTo(18,-126);ctx.closePath();ctx.fill();
+      ctx.save();ctx.translate(16,-96);ctx.rotate(-p*1.45+.3);ctx.fillStyle='#1e293b';ctx.beginPath();ctx.roundRect(-8,-8,54+p*18,18,8);ctx.fill();ctx.stroke();ctx.restore();
+      ctx.restore();
+    }
+    function slinger(x,y,p,fl){
+      ctx.save();ctx.translate(x,y);ctx.scale(-1,1);ctx.lineWidth=4;ctx.strokeStyle='#000';
+      ctx.translate(0,-65);ctx.rotate(fl);ctx.translate(0,65);
+      ctx.fillStyle='#1d4ed8';ctx.beginPath();ctx.roundRect(-20,-52,18,50,8);ctx.fill();ctx.stroke();
+      ctx.save();ctx.translate(6,-50);ctx.rotate(-p*1.3);ctx.fillStyle='#e11d48';ctx.beginPath();ctx.roundRect(-7,0,20,48,8);ctx.fill();ctx.stroke();ctx.restore();
+      ctx.fillStyle='#e11d48';ctx.beginPath();ctx.moveTo(-24,-104);ctx.lineTo(24,-104);ctx.lineTo(16,-48);ctx.lineTo(-16,-48);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='#1d4ed8';ctx.fillRect(-16,-62,32,14);ctx.strokeRect(-16,-62,32,14);
+      ctx.fillStyle='#e11d48';ctx.beginPath();ctx.arc(2,-124,21,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(2,-126);ctx.quadraticCurveTo(18,-142,22,-124);ctx.quadraticCurveTo(12,-118,2,-126);ctx.fill();ctx.stroke();
+      ctx.save();ctx.translate(14,-94);ctx.rotate(-p*1.2+.2);ctx.fillStyle='#e11d48';ctx.beginPath();ctx.roundRect(-7,-7,48+p*16,15,8);ctx.fill();ctx.stroke();ctx.restore();
+      ctx.restore();
+    }
+    function burst(txt,x,y,col,sc){
+      ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);ctx.fillStyle=col;ctx.strokeStyle='#000';ctx.lineWidth=5;ctx.beginPath();
+      for(let i=0;i<20;i++){const r=i%2===0?82:46,a=i/20*Math.PI*2;i?ctx.lineTo(Math.cos(a)*r*1.3,Math.sin(a)*r*.8):ctx.moveTo(Math.cos(a)*r*1.3,Math.sin(a)*r*.8)}
+      ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#000';ctx.font='900 34px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,0,2);ctx.restore();
+    }
+    function draw(){
+      ctx.save();if(shake>.3)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+      const sky=ctx.createLinearGradient(0,0,0,G);sky.addColorStop(0,'#0b1120');sky.addColorStop(.6,'#1d3557');sky.addColorStop(1,'#4c1d95');
+      ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#fef08a';ctx.strokeStyle='#000';ctx.lineWidth=4;ctx.beginPath();ctx.arc(W/2,130,66,0,7);ctx.fill();ctx.stroke();
+      [[0,210,100],[90,150,90],[170,235,110],[275,165,90],[595,170,95],[685,135,100],[780,215,95],[870,190,95]].forEach(([x,y,w])=>{ctx.fillStyle='#0b1120';ctx.fillRect(x,y,w,G-y);ctx.strokeRect(x,y,w,G-y)});
+      ctx.fillStyle='#1e293b';ctx.fillRect(0,G,W,H-G);ctx.strokeStyle='#000';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,G);ctx.lineTo(W,G);ctx.stroke();
+      let kx=220,ky=G,sx=740,sy=G,kp=0,sp=0,fl=0;
+      if(t<2){const p=t/2;kx=190+p*220;sx=770-p*220;sy=G-Math.sin(p*Math.PI)*95;fl=p*Math.PI*2;kp=p;sp=p}
+      else if(t<3.3){kx=410;sx=550;ky=G-24;sy=G-34;kp=1;sp=1;if(!hitDone){hitDone=true;flash=1;shake=22}burst('CLASH!!',W/2,265,'#fde047',1+(3.3-t)*.2)}
+      else{const p=(t-3.3)/1.7;kx=410-p*145;sx=550+p*145;ky=G-Math.sin((1-p)*Math.PI)*20;sy=G-Math.sin((1-p)*Math.PI)*30}
+      knight(kx,ky,kp);slinger(sx,sy,sp,fl);
+      ctx.strokeStyle='rgba(203,235,255,.45)';ctx.lineWidth=2;rain.forEach(r=>{ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-4,r.y+r.l);ctx.stroke();r.y+=r.v;r.x-=2.5;if(r.y>H){r.y=-20;r.x=Math.random()*W}if(r.x<0)r.x=W});
+      if(flash>.02){ctx.fillStyle='rgba(224,242,254,'+(flash*.65)+')';ctx.fillRect(0,0,W,H)}
+      ctx.restore();
+      ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(0,0,W,40);ctx.fillStyle='#fde047';ctx.font='900 14px system-ui';ctx.textAlign='left';ctx.fillText('5s CARTOON CLASH',20,25);ctx.fillStyle='#5eead4';ctx.textAlign='right';ctx.fillText('HZARTS • MADE BY ZAEEM',W-20,25);
+    }
+    function loop(now){
+      const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;flash*=.86;shake*=.84;
+      if(t>=DUR){if(recording){rec.stop();recording=false;recBtn.disabled=false;recBtn.textContent='Download 5s Video';t=DUR}else{t=0;hitDone=false}}
+      draw();requestAnimationFrame(loop);
+    }
+    playBtn.onclick=()=>{t=0;hitDone=false;flash=0;shake=0};
+    recBtn.onclick=()=>{
+      if(!cv.captureStream||typeof MediaRecorder==='undefined'){st.textContent='Open in Chrome to record and download video.';return}
+      chunks=[];const s=cv.captureStream(30),m=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+      rec=new MediaRecorder(s,{mimeType:m});rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+      rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:m}));a.download='fight-5s-hzarts.webm';a.click();st.textContent='Downloaded fight-5s-hzarts.webm!'};
+      t=0;hitDone=false;recording=true;recBtn.disabled=true;recBtn.textContent='Recording 5s...';st.textContent='Recording 5 seconds... download starts automatically!';rec.start();
+    };
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
